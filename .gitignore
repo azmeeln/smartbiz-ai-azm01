@@ -1,0 +1,36 @@
+# Rahsia & konfigurasi tempatan
+.env
+.env.*
+*.env
+config.local.js
+secret*.txt
+*.secret
+
+# Vercel
+.vercel/
+.vercel
+
+# Log & sementara
+*.log
+logs/
+tmp/
+.tmp/
+*.bak
+**/.DS_Store
+Thumbs.db
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependensi (projek ini tidak memerlukannya, tetapi elak ter-commit)
+node_modules/
+__pycache__/
+*.pyc
+
+# Data pelanggan — tidak boleh masuk repo
+data/
+*.csv
+*.xlsx

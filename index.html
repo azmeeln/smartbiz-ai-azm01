@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartBiz AI — Intelligent Customer Enquiry Management System</title>
+  <meta name="description" content="SmartBiz AI menganalisis pertanyaan pelanggan, mengklasifikasikan kategori dan keutamaan, serta menjana draf balasan profesional." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SmartBiz AI">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span class="brand-text">
+          <strong>SmartBiz AI</strong>
+          <span>Intelligent Customer Enquiry Management System</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="#enquiry-panel">Hantar Pertanyaan</a>
+        <a href="#result">Keputusan AI</a>
+        <a href="#about">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="eyebrow">AZM01 · Release 1</span>
+      <h1 id="hero-title">Uruskan pertanyaan pelanggan dengan bantuan AI</h1>
+      <p class="hero-sub">
+        Hantar pertanyaan pelanggan, dan SmartBiz AI akan mengklasifikasikan kategori, menentukan keutamaan,
+        serta menjana draf balasan profesional — direkodkan secara automatik untuk rujukan pasukan anda.
+      </p>
+      <ul class="hero-points">
+        <li>Klasifikasi: Sales · Complaint · General Enquiry</li>
+        <li>Keutamaan: High · Normal</li>
+        <li>Draf balasan dalam bahasa pelanggan</li>
+      </ul>
+    </section>
+
+    <div class="layout">
+      <section id="enquiry-panel" class="card" aria-labelledby="form-title">
+        <div class="card-head">
+          <h2 id="form-title">Pertanyaan Pelanggan</h2>
+          <p>Medan bertanda <span class="req">*</span> wajib diisi.</p>
+        </div>
+
+        <form id="enquiry-form" novalidate>
+          <div class="field">
+            <label for="name">Nama Pelanggan <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="120"
+                   placeholder="Contoh: Nur Aina binti Hassan" required />
+            <p class="hint" data-error-for="name"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Alamat E-mel <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="160"
+                   placeholder="nama@contoh.com" required />
+            <p class="hint" data-error-for="email"></p>
+          </div>
+
+          <div class="field">
+            <label for="enquiry">Pertanyaan <span class="req">*</span></label>
+            <textarea id="enquiry" name="enquiry" rows="6" maxlength="5000" required
+                      placeholder="Terangkan pertanyaan pelanggan di sini (maksimum 5000 aksara)."></textarea>
+            <div class="field-foot">
+              <p class="hint" data-error-for="enquiry"></p>
+              <span class="counter"><span id="char-count">0</span>/5000</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="submit-btn" class="btn btn-primary" type="submit">
+              <span class="btn-label">Analisis Pertanyaan</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <button id="reset-btn" class="btn btn-ghost" type="reset">Kosongkan</button>
+          </div>
+
+          <div id="form-status" class="status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+      <section id="result" class="card result-card" aria-labelledby="result-title" aria-live="polite">
+        <div class="card-head">
+          <h2 id="result-title">Keputusan AI</h2>
+          <p>Keputusan dipaparkan selepas pertanyaan dianalisis.</p>
+        </div>
+
+        <div id="result-empty" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">AI</div>
+          <p>Belum ada keputusan. Hantar pertanyaan untuk melihat klasifikasi AI.</p>
+        </div>
+
+        <div id="result-content" hidden>
+          <div class="result-meta">
+            <div class="meta-block">
+              <span class="meta-label">Kategori</span>
+              <span id="result-category" class="meta-value"></span>
+            </div>
+            <div class="meta-block">
+              <span class="meta-label">Keutamaan</span>
+              <span id="result-priority" class="badge badge-normal"></span>
+            </div>
+          </div>
+
+          <div class="reply-block">
+            <div class="reply-head">
+              <span class="meta-label">Draf Balasan</span>
+              <button id="copy-btn" class="btn btn-small btn-ghost" type="button">Salin</button>
+            </div>
+            <p id="result-reply" class="reply-text"></p>
+          </div>
+
+          <p class="result-note">
+            Draf ini dijana oleh AI untuk semakan manusia. Tiada mesej dihantar kepada pelanggan secara automatik.
+          </p>
+        </div>
+
+        <div id="result-error" class="error-panel" role="alert" hidden></div>
+      </section>
+    </div>
+
+    <section id="about" class="card about">
+      <h2>Tentang SmartBiz AI</h2>
+      <p>
+        SmartBiz AI membantu penjual dalam talian dan PKS e-dagang mengendalikan pertanyaan pelanggan dengan lebih
+        konsisten. Sistem ini menganalisis pertanyaan, mengklasifikasikan kategori dan keutamaan, menjana draf
+        balasan, serta menyimpan rekod dalam Data Table n8n yang diluluskan.
+      </p>
+      <div class="about-grid">
+        <div>
+          <h3>Direkod secara automatik</h3>
+          <p>Setiap pertanyaan yang sah disimpan bersama cap masa, kategori, keutamaan dan draf balasan.</p>
+        </div>
+        <div>
+          <h3>Kawalan manusia</h3>
+          <p>Draf balasan adalah cadangan. Penghantaran mesej kepada pelanggan kekal di bawah kawalan pasukan anda.</p>
+        </div>
+        <div>
+          <h3>Skop release 1</h3>
+          <p>Borang web dan analisis AI sahaja. WhatsApp, Instagram, Messenger dan semakan pesanan belum disepadukan.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>SmartBiz AI · AZM01</span>
+      <span>Draf balasan dijana AI — semak sebelum digunakan.</span>
+    </div>
+  </footer>
+
+  <script src="config.local.js" onerror="this.remove()"></script>
+  <script src="script.js"></script>
+</body>
+</html>
