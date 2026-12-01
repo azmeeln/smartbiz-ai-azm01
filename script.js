@@ -170,6 +170,10 @@
     var values = validate();
     if (!values) {
       showFormStatus('Sila lengkapkan medan yang bertanda ralat.', 'error');
+      // Jangan biarkan keputusan lama kelihatan seolah-olah milik input yang gagal.
+      resultContent.hidden = true;
+      resultError.hidden = true;
+      resultEmpty.hidden = false;
       var firstInvalid = form.querySelector('[aria-invalid="true"]');
       if (firstInvalid) firstInvalid.focus();
       return;
