@@ -38,6 +38,8 @@ same-origin.
 | `config.example.js` | Templat konfigurasi awam (disalin ke `config.local.js`) |
 | `config.local.js` | Konfigurasi tempatan — **tidak** dimasukkan ke Git |
 | `server.py` | Pelayan statik + proksi `POST /api/enquiry` (stdlib Python) |
+| `api/enquiry.js` | Proksi produksi serverless (Vercel) dengan Header Auth ke n8n |
+| `vercel.json` | Konfigurasi fungsi + header keselamatan |
 | `.gitignore` | Menghalang rahsia, konfigurasi tempatan dan data pelanggan |
 
 ## 3. Keperluan
@@ -92,9 +94,25 @@ Kategori: `Sales`, `Complaint`, `General Enquiry`. Keutamaan: `High`, `Normal`.
 - Tamat masa permintaan 45 saat dengan pengendalian `AbortController`.
 - Untuk produksi: header `X-SmartBiz-Secret` dihantar oleh proksi server-side sahaja.
 
-## 7. Had yang diketahui
+## 7. Deploy produksi (Vercel)
+
+Proksi produksi ialah `api/enquiry.js`. Ia membaca dua pemboleh ubah persekitaran pelayan:
+
+| Nama | Nilai |
+|---|---|
+| `N8N_WEBHOOK_URL` | URL webhook produksi n8n (`https://<instans>/webhook/smartbiz-ai-azm01-enquiry`) |
+| `SMARTBIZ_WEBHOOK_SECRET` | Nilai yang sama dengan kredensial Header Auth n8n (`X-SmartBiz-Secret`) |
+
+Kedua-duanya ditetapkan melalui dashboard Vercel (Settings → Environment Variables) — **jangan** di-commit
+dan **jangan** dimasukkan ke dalam fail frontend.
+
+Webhook n8n mesti menggunakan kredensial **Header Auth** bernama `SmartBiz Webhook Auth AZM01`;
+tanpa header yang betul n8n membalas 403 dan proksi memulangkan mesej generik.
+
+## 8. Had yang diketahui
 
 - Ujian hujung-ke-hujung memerlukan webhook n8n aktif (test listener atau produksi).
-- Rate limiting global memerlukan storan dikongsi (KV/Redis); pelayan pembangunan tempatan tidak
-  menyediakan had kadar global. API produksi perlu kekal terhad sehingga mekanisme dikongsi dikonfigurasikan.
+- Had kadar dalam `api/enquiry.js` ialah **per-instance, dalam memori** — bukan had kadar global.
+  Untuk had global sebenar, gunakan storan dikongsi (Vercel KV / Upstash Redis). Sehingga itu,
+  API produksi hendaklah kekal terhad.
 - Tiada pangkalan data tempatan: semua rekod disimpan dalam Data Table n8n.
