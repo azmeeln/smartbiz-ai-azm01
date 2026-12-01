@@ -34,3 +34,6 @@ __pycache__/
 data/
 *.csv
 *.xlsx
+
+.vercel
+.env*

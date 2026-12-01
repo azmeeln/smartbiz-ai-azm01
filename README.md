@@ -96,6 +96,16 @@ Kategori: `Sales`, `Complaint`, `General Enquiry`. Keutamaan: `High`, `Normal`.
 
 ## 7. Deploy produksi (Vercel)
 
+**Produksi aktif:** https://smartbiz-ai-azm01.vercel.app
+
+Projek Vercel: `azmeeln/smartbiz-ai-azm01` (dihoskan dari CLI; sambungan GitHub automatik belum disediakan).
+Env var produksi (Secret): `N8N_WEBHOOK_URL`, `SMARTBIZ_WEBHOOK_SECRET` — ditetapkan melalui CLI, bukan dalam repo.
+
+```bash
+vercel deploy --prod --yes     # deploy produksi
+vercel env ls --environment production
+```
+
 Proksi produksi ialah `api/enquiry.js`. Ia membaca dua pemboleh ubah persekitaran pelayan:
 
 | Nama | Nilai |
